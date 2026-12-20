@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дарс 1: ЦӀарубакӀалги сипаталги — МагӀарул мацӀ</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --primary: #0f766e;
+      --primary-hover: #0d9488;
+      --primary-light: #ccfbf1;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --masc: #2563eb;
+      --fem: #db2777;
+      --neut: #059669;
+      --plur: #d97706;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #ffffff;
+      padding: 2rem 1rem 1.75rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
+    }
+
+    .lesson-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.92;
+      max-width: 620px;
+      margin: 0 auto 1rem;
+    }
+
+    .stats-bar {
+      display: inline-flex;
+      gap: 1.25rem;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0.5rem 1rem 3rem;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--primary);
+    }
+
+    .card-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Color highlights for classes */
+    .c-m { color: var(--masc); font-weight: 800; }
+    .c-f { color: var(--fem); font-weight: 800; }
+    .c-n { color: var(--neut); font-weight: 800; }
+    .c-p { color: var(--plur); font-weight: 800; }
+
+    /* Phonetics */
+    .phonetic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .phonetic-card {
+      background: var(--bg);
+      padding: 1.1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .phonetic-letter {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .phonetic-syllables {
+      font-weight: 700;
+      color: var(--text);
+      margin: 0.45rem 0;
+      font-size: 0.95rem;
+    }
+
+    .phonetic-words {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .tongue-twister {
+      margin-top: 1.25rem;
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+    }
+
+    /* Flashcards */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .filter-chip.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .flashcard-box {
+      max-width: 480px;
+      margin: 0 auto 1.25rem;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      background: linear-gradient(145deg, #ffffff, #f8fafc);
+      border: 2px solid var(--primary-light);
+      border-radius: 18px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.08);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .flashcard-inner:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .fc-badge {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+    }
+
+    .fc-word {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.45rem;
+    }
+
+    .fc-extra {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .fc-hint {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .fc-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg);
+    }
+
+    /* Quiz / Options */
+    .question-box {
+      background: var(--bg);
+      padding: 1.25rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--primary);
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .question-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .option-btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 0.85rem 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: #7f1d1d;
+    }
+
+    .feedback {
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--success-bg);
+      color: #14532d;
+    }
+
+    .feedback.err {
+      background: var(--error-bg);
+      color: #7f1d1d;
+    }
+
+    /* Reading Practice */
+    .reading-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .reading-group h3 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+    }
+
+    .reading-item {
+      background: var(--bg);
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 0.55rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .reading-av {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .reading-ru {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .toggle-ru-btn {
+      font-size: 0.8rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Reference Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg);
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (max-width: 540px) {
+      header h1 { font-size: 1.45rem; }
+      .fc-word { font-size: 1.65rem; }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="lesson-badge">Дарс 1 · Урок 1</div>
+  <h1>ЦӀарубакӀалги сипаталги</h1>
+  <p>Местоимения, глагол бытия (ву́го, йи́го, бу́го, ру́го) и имена прилагательные в аварском языке</p>
+  <div class="stats-bar">
+    <span>Баллы: <strong id="score-val">0</strong></span>
+    <span>Серия: <strong id="streak-val">0</strong> 🔥</span>
+  </div>
+</header>
+
+<nav>
+  <button class="tab-btn active" data-tab="phonetics">0. Фонетика</button>
+  <button class="tab-btn" data-tab="cards">1. Слова урока</button>
+  <button class="tab-btn" data-tab="pronouns">2. ЦӀарубакӀал (Местоимения)</button>
+  <button class="tab-btn" data-tab="adjectives">3. Сипатал (Прилагательные)</button>
+  <button class="tab-btn" data-tab="mistakes">4. РитӀизарила гъалатӀал</button>
+  <button class="tab-btn" data-tab="reading">5. Практика чтения</button>
+</nav>
+
+<main>
+  <!-- TAB 0: PHONETICS -->
+  <section id="tab-phonetics" class="section active">
+    <div class="card">
+      <div class="card-title">Фоне́тика — БитӀун цӀалила (Правильно прочитаем)</div>
+      <div class="card-subtitle">Четыре специфических звука из слов первого урока (исключая имена собственные).</div>
+
+      <div class="phonetic-grid">
+        <div class="phonetic-card">
+          <div class="phonetic-letter">Гь</div>
+          <div>Лёгкий выдох, как английское <strong>h</strong> (<em>hello</em>).</div>
+          <div class="phonetic-syllables">гьа — гье — гьи — гьо — гьу</div>
+          <div class="phonetic-words">Сравните: га — гьа, ге — гье<br>Слова: <strong>гь</strong>ев, <strong>гь</strong>ей, <strong>гь</strong>еб, <strong>гь</strong>ел, <strong>гь</strong>итӀи́наб</div>
+        </div>
+
+        <div class="phonetic-card">
+          <div class="phonetic-letter">КӀ</div>
+          <div>Резкий звук с «щелчком» в гортани, без придыхания.</div>
+          <div class="phonetic-syllables">кӀа — кӀе — кӀи — кӀо — кӀу</div>
+          <div class="phonetic-words">Сравните: ка — кӀа, ку — кӀу<br>Слова: <strong>кӀ</strong>уди́яб, <strong>кӀ</strong>уди́яв, <strong>кӀ</strong>уди́яй, <strong>кӀ</strong>уди́ял</div>
+        </div>
+
+        <div class="phonetic-card">
+          <div class="phonetic-letter">ТӀ</div>
+          <div>Резкий, отрывистый звук с участием гортани.</div>
+          <div class="phonetic-syllables">тӀа — тӀе — тӀи — тӀо — тӀу</div>
+          <div class="phonetic-words">Сравните: та — тӀа, ти — тӀи<br>Слова: гьи<strong>тӀ</strong>и́наб, гьи<strong>тӀ</strong>и́нав, гьи<strong>тӀ</strong>и́най, гьи<strong>тӀ</strong>и́нал</div>
+        </div>
+
+        <div class="phonetic-card">
+          <div class="phonetic-letter">Къ</div>
+          <div>Глубокий гортанный (увулярный) звук.</div>
+          <div class="phonetic-syllables">къа — къе — къи — къо — къу</div>
+          <div class="phonetic-words">Сравните: ка — къа, ко — къо<br>Слова: <strong>къ</strong>о<strong>къ</strong>аб, <strong>къ</strong>о<strong>къ</strong>ав, <strong>къ</strong>о<strong>къ</strong>ай, <strong>къ</strong>о<strong>къ</strong>ал</div>
+        </div>
+      </div>
+
+      <div class="tongue-twister">
+        <strong>Такра́р гьабила (Скороговорка-тренажёр):</strong><br>
+        <span style="font-size:1.15rem; font-weight:800;">Гьев кӀуди́яв, гьей гьитӀи́най, гьеб къо́къаб.</span>
+        <span style="color:var(--text-muted);"> — Он большой, она маленькая, оно низкое.</span><br>
+        <small>РакӀалда ккве: безударная буква <strong>О</strong> читается чётко как <strong>[О]</strong>: ву́г<strong>о</strong>, йи́г<strong>о</strong>, бу́г<strong>о</strong>, ру́г<strong>о</strong>, б<strong>о</strong>рхатаб, къ<strong>о</strong>къаб.</small>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Памятка по согласованию классов (Дарс 1)</div>
+      <div class="card-subtitle">Обратите внимание, как меняются окончания, а в слове <em>борхатаб</em> — ещё и начальная буква!</div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Класс</th>
+              <th>Местоимение</th>
+              <th>Глагол</th>
+              <th>кӀуди́яб</th>
+              <th>гьитӀи́наб</th>
+              <th>бо́рхатаб (2 буквы!)</th>
+              <th>къо́къаб</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Мужской (ед. ч.)</td>
+              <td>гье<span class="c-m">в</span></td>
+              <td><span class="c-m">в</span>у́го</td>
+              <td>кӀуди́я<span class="c-m">в</span></td>
+              <td>гьитӀи́на<span class="c-m">в</span></td>
+              <td><span class="c-m">в</span>о́рхата<span class="c-m">в</span></td>
+              <td>къо́къа<span class="c-m">в</span></td>
+            </tr>
+            <tr>
+              <td>Женский (ед. ч.)</td>
+              <td>гье<span class="c-f">й</span></td>
+              <td><span class="c-f">й</span>и́го</td>
+              <td>кӀуди́я<span class="c-f">й</span></td>
+              <td>гьитӀи́на<span class="c-f">й</span></td>
+              <td><span class="c-f">й</span>о́рхата<span class="c-f">й</span></td>
+              <td>къо́къа<span class="c-f">й</span></td>
+            </tr>
+            <tr>
+              <td>Средний (ед. ч.)</td>
+              <td>гье<span class="c-n">б</span></td>
+              <td><span class="c-n">б</span>у́го</td>
+              <td>кӀуди́я<span class="c-n">б</span></td>
+              <td>гьитӀи́на<span class="c-n">б</span></td>
+              <td><span class="c-n">б</span>о́рхата<span class="c-n">б</span></td>
+              <td>къо́къа<span class="c-n">б</span></td>
+            </tr>
+            <tr>
+              <td>Множ. число</td>
+              <td>гье<span class="c-p">л</span></td>
+              <td><span class="c-p">р</span>у́го</td>
+              <td>кӀуди́я<span class="c-p">л</span></td>
+              <td>гьитӀи́на<span class="c-p">л</span></td>
+              <td><span class="c-p">р</span>о́рхата<span class="c-p">л</span></td>
+              <td>къо́къа<span class="c-p">л</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1: FLASHCARDS -->
+  <section id="tab-cards" class="section">
+    <div class="card">
+      <div class="card-title">РагӀаби ракӀалда ккве (Слова Дарс 1)</div>
+      <div class="card-subtitle">Нажмите на карточку, чтобы увидеть перевод и формы по классам.</div>
+
+      <div class="filter-row" id="card-filters"></div>
+
+      <div class="flashcard-box" id="flashcard">
+        <div class="flashcard-inner">
+          <span class="fc-badge" id="fc-cat">Категория</span>
+          <div class="fc-word" id="fc-front">дун</div>
+          <div class="fc-extra" id="fc-back" style="display:none;"></div>
+          <div class="fc-hint" id="fc-hint">Нажмите, чтобы перевернуть</div>
+        </div>
+      </div>
+
+      <div class="fc-controls">
+        <button class="btn btn-outline" id="fc-prev">← Назад</button>
+        <span id="fc-counter" style="font-weight:600; color:var(--text-muted);">1 / 16</span>
+        <button class="btn" id="fc-next">Дальше →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: PRONOUNS & VERB TO BE -->
+  <section id="tab-pronouns" class="section">
+    <div class="card">
+      <div class="card-title">БутӀа 1: ЦӀарубакӀал (Местоимения и глагол бытия)</div>
+      <div class="card-subtitle">Выберите правильный перевод или форму глагола <em>ву́го, йи́го, бу́го, ру́го</em>.</div>
+
+      <div class="question-box">
+        <div class="question-text" id="pr-q">...</div>
+        <div class="question-sub" id="pr-sub">...</div>
+      </div>
+
+      <div class="options-grid" id="pr-options"></div>
+      <div class="feedback" id="pr-feedback"></div>
+      <button class="btn" id="pr-next" style="display:none;">Следующий вопрос →</button>
+    </div>
+  </section>
+
+  <!-- TAB 3: ADJECTIVES -->
+  <section id="tab-adjectives" class="section">
+    <div class="card">
+      <div class="card-title">БутӀа 2: Сипа́т (Имена прилагательные)</div>
+      <div class="card-subtitle">Подберите правильную форму прилагательных <em>кӀуди́яб, гьитӀи́наб, бо́рхатаб, къо́къаб</em>.</div>
+
+      <div class="question-box">
+        <div class="question-text" id="adj-q">...</div>
+        <div class="question-sub" id="adj-sub">...</div>
+      </div>
+
+      <div class="options-grid" id="adj-options"></div>
+      <div class="feedback" id="adj-feedback"></div>
+      <button class="btn" id="adj-next" style="display:none;">Следующее задание →</button>
+    </div>
+  </section>
+
+  <!-- TAB 4: FIX MISTAKES -->
+  <section id="tab-mistakes" class="section">
+    <div class="card">
+      <div class="card-title">РитӀизарила гъалатӀал (Исправь ошибки из Дарс 1)</div>
+      <div class="card-subtitle">Найдите и исправьте ошибки согласования в предложениях.</div>
+
+      <div class="question-box">
+        <div class="question-text" id="err-q" style="color:var(--error);">...</div>
+        <div class="question-sub" id="err-sub">...</div>
+      </div>
+
+      <div class="options-grid" id="err-options"></div>
+      <div class="feedback" id="err-feedback"></div>
+      <button class="btn" id="err-next" style="display:none;">Следующее предложение →</button>
+    </div>
+  </section>
+
+  <!-- TAB 5: READING PRACTICE -->
+  <section id="tab-reading" class="section">
+    <div class="card">
+      <div class="card-title">ЦӀализе хӀал бихьизе (Практика чтения по Дарс 1)</div>
+      <div class="card-subtitle">Прочитайте вслух предложения, следя за ударениями, звуками <em>гь, кӀ, тӀ, къ</em> и окончаниями. Нажмите «Перевод», чтобы проверить себя.</div>
+      <div id="reading-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  МагӀарул мацӀ · Дарс 1: ЦӀарубакӀалги сипаталги · Дарс лъугӀана, гьенже нилъ цӀодорал!
+</footer>
+
+<script>
+  const DARS1_DATA = {
+    cards: [
+      { av: "дун", ru: "я", note: "дун ву́го (м) / дун йи́го (ж)", cat: "Местоимения" },
+      { av: "мун", ru: "ты", note: "мун ву́го (м) / мун йи́го (ж)", cat: "Местоимения" },
+      { av: "гьев", ru: "он", note: "гьев ву́го (мужской класс)", cat: "Местоимения" },
+      { av: "гьей", ru: "она", note: "гьей йи́го (женский класс)", cat: "Местоимения" },
+      { av: "гьеб", ru: "оно", note: "гьеб бу́го (средний класс)", cat: "Местоимения" },
+      { av: "гьел", ru: "они", note: "гьел ру́го (множественное число)", cat: "Местоимения" },
+      { av: "ниж", ru: "мы", note: "ниж ру́го (множественное число)", cat: "Местоимения" },
+      { av: "нуж", ru: "вы", note: "нуж ру́го (множественное число)", cat: "Местоимения" },
+
+      { av: "ву́го / йи́го / бу́го / ру́го", ru: "есть (глагол бытия)", note: "ву́го (он), йи́го (она), бу́го (оно), ру́го (они/мы/вы)", cat: "Глагол бытия" },
+
+      { av: "кӀуди́яб", ru: "большое", note: "кӀуди́яв (м), кӀуди́яй (ж), кӀуди́ял (мн.ч.)", cat: "Прилагательные" },
+      { av: "гьитӀи́наб", ru: "маленькое", note: "гьитӀи́нав (м), гьитӀи́най (ж), гьитӀи́нал (мн.ч.)", cat: "Прилагательные" },
+      { av: "бо́рхатаб", ru: "высокое", note: "во́рхатав (м), йо́рхатай (ж), ро́рхатал (мн.ч.)", cat: "Прилагательные" },
+      { av: "къо́къаб", ru: "низкое", note: "къо́къав (м), къо́къай (ж), къо́къал (мн.ч.)", cat: "Прилагательные" }
+    ],
+
+    pronounQuiz: [
+      { q: "Как переводится «дун Зайнаб йиго»?", sub: "Переведите на русский язык", options: ["Я Зайнаб", "Ты Зайнаб", "Она Зайнаб", "Мы Зайнаб"], answer: "Я Зайнаб", note: "дун — я, йиго — форма для женского рода." },
+      { q: "Переведите на аварский: «Ты Рукият»", sub: "Выберите правильный вариант", options: ["мун Рукъият йиго", "мун Рукъият вуго", "гьей Рукъият йиго", "дун Рукъият йиго"], answer: "мун Рукъият йиго", note: "мун — ты, Рукъият — женское имя → йиго." },
+      { q: "Переведите на аварский: «Он Расул»", sub: "Выберите правильный вариант", options: ["гьев Расул вуго", "гьев Расул буго", "гьей Расул йиго", "гьел Расул руго"], answer: "гьев Расул вуго", note: "гьев — он, Расул — мужское имя → вуго." },
+      { q: "Вставьте глагол: «Ниж ...» (Мы есть)", sub: "Местоимение множественного числа", options: ["ру́го", "ву́го", "йи́го", "бу́го"], answer: "ру́го", note: "С местоимениями ниж, нуж, гьел всегда используется ру́го." },
+      { q: "Вставьте глагол: «Гьеб ...» (Оно есть)", sub: "Средний класс", options: ["бу́го", "ву́го", "йи́го", "ру́го"], answer: "бу́го", note: "Гьеб (оно) согласуется с глаголом бу́го." },
+      { q: "Переведите: «Она Мадина»", sub: "Выберите правильный вариант", options: ["гьей Мадина йиго", "мун Мадина йиго", "гьев Мадина вуго", "гьеб Мадина буго"], answer: "гьей Мадина йиго", note: "гьей — она, Мадина — женское имя → йиго." }
+    ],
+
+    adjQuiz: [
+      { q: "Переведите на аварский: «Я большой Муса»", sub: "Согласуйте местоимение, прилагательное и глагол", options: ["дун кӀудияв Муса вуго", "дун кӀудияй Муса йиго", "дун кӀудияб Муса буго", "дун кӀудиял Муса руго"], answer: "дун кӀудияв Муса вуго", note: "Муса — мужской класс: окончание -ав (кӀудияв) и глагол вуго." },
+      { q: "Переведите на аварский: «Я маленькая Зайнаб»", sub: "Женский класс", options: ["дун гьитӀинай Зайнаб йиго", "дун гьитӀинав Зайнаб вуго", "дун гьитӀинаб Зайнаб буго", "дун гьитӀинал Зайнаб руго"], answer: "дун гьитӀинай Зайнаб йиго", note: "Зайнаб — женский класс: окончание -ай (гьитӀинай) и глагол йиго." },
+      { q: "Переведите на аварский: «Ты высокий Ахмад»", sub: "Обратите внимание на первую и последнюю буквы!", options: ["мун ворхатав АхӀмад вуго", "мун борхатаб АхӀмад вуго", "мун йорхатай АхӀмад вуго", "мун рорхатал АхӀмад вуго"], answer: "мун ворхатав АхӀмад вуго", note: "В слове бо́рхатаб для мужского класса меняются и начало, и конец: во́рхатав." },
+      { q: "Переведите на аварский: «Она высокая Айза»", sub: "Женский класс", options: ["гьей йорхатай Айза йиго", "гьей ворхатав Айза йиго", "гьей борхатаб Айза йиго", "гьей рорхатал Айза йиго"], answer: "гьей йорхатай Айза йиго", note: "Для женского класса: йо́рхатай." },
+      { q: "Переведите на аварский: «Они высокие»", sub: "Множественное число", options: ["гьел рорхатал руго", "гьел борхатал руго", "гьел ворхатав руго", "гьел йорхатай руго"], answer: "гьел рорхатал руго", note: "Во множественном числе: ро́рхатал ру́го." },
+      { q: "Переведите на аварский: «Ты низкая Рукият»", sub: "Женский класс", options: ["мун къокъай Рукъият йиго", "мун къокъав Рукъият йиго", "мун къокъаб Рукъият йиго", "мун къокъал Рукъият руго"], answer: "мун къокъай Рукъият йиго", note: "В слове къо́къаб буква «къ» в корне не меняется, меняется только окончание: къо́къай." },
+      { q: "Переведите на русский: «Гьеб къокъаб буго»", sub: "Средний класс", options: ["Оно низкое", "Они низкие", "Он низкий", "Она низкая"], answer: "Оно низкое", note: "гьеб — оно, къо́къаб — низкое, бу́го — есть." }
+    ],
+
+    mistakeQuiz: [
+      { q: "дун буго (я есть)", sub: "Исправьте ошибку (выберите правильный вариант)", options: ["дун вуго / дун йиго", "дун руго", "гьеб вуго"], answer: "дун вуго / дун йиго", note: "Глагол «буго» относится к среднему классу («оно»), для человека нужно вуго (м) или йиго (ж)." },
+      { q: "ниж вуго (мы есть)", sub: "Исправьте ошибку", options: ["ниж руго", "ниж йиго", "ниж буго"], answer: "ниж руго", note: "ниж (мы) — множественное число, требуется руго." },
+      { q: "гьей вуго (она есть)", sub: "Исправьте ошибку", options: ["гьей йиго", "гьей буго", "гьей руго"], answer: "гьей йиго", note: "гьей (она) — женский класс, требуется йиго." },
+      { q: "дун борхатаб вуго (я высокий)", sub: "Исправьте ошибку", options: ["дун ворхатав вуго", "дун йорхатай вуго", "дун рорхатал вуго"], answer: "дун ворхатав вуго", note: "Для мужского рода нужно ворхатав." },
+      { q: "мун гьитӀинав йиго (ты маленькая)", sub: "Исправьте ошибку", options: ["мун гьитӀинай йиго", "мун гьитӀинаб йиго", "мун гьитӀинал йиго"], answer: "мун гьитӀинай йиго", note: "Для женского рода окончание -ай: гьитӀинай." },
+      { q: "ниж къокъав руго (мы низкие)", sub: "Исправьте ошибку", options: ["ниж къокъал руго", "ниж къокъай руго", "ниж къокъаб руго"], answer: "ниж къокъал руго", note: "Во множественном числе (ниж) окончание -ал: къокъал." },
+      { q: "гьей къокъав руго (она низкая)", sub: "Исправьте здесь сразу две ошибки!", options: ["гьей къокъай йиго", "гьей къокъаб буго", "гьей къокъал руго"], answer: "гьей къокъай йиго", note: "Для гьей (она) нужны формы женского класса: къокъай и йиго." }
+    ],
+
+    reading: [
+      {
+        level: "Уровень 1: Короткие фразы",
+        items: [
+          { av: "Дун МухӀа́ммад ву́го, мун ГӀа́зра йи́го.", ru: "Я Мухаммад, ты Азра." },
+          { av: "Гьев во́рхатав Расу́л ву́го.", ru: "Он высокий Расул." },
+          { av: "Гьей гьитӀи́най Зайна́б йи́го.", ru: "Она маленькая Зайнаб." },
+          { av: "Гьеб кӀуди́яб бу́го, гьеб къо́къаб бу́го.", ru: "Оно большое, оно низкое." },
+          { av: "Ниж ро́рхатал ру́го, нуж къо́къал ру́го.", ru: "Мы высокие, вы низкие." }
+        ]
+      },
+      {
+        level: "Уровень 2: Два качества вместе (-ги... -ги)",
+        items: [
+          { av: "Дун кӀуди́явги во́рхатавги Муса́ ву́го.", ru: "Я большой и высокий Муса." },
+          { av: "Мун гьитӀи́найги къо́къайги Рукъия́т йи́го.", ru: "Ты маленькая и низкая Рукият." },
+          { av: "Гьев кӀуди́явги къо́къавги АхӀма́д ву́го.", ru: "Он большой и низкий Ахмад." },
+          { av: "Гьей гьитӀи́найги йо́рхатайги Мади́на йи́го.", ru: "Она маленькая и высокая Мадина." },
+          { av: "Гьел гьитӀи́налги къо́къалги ру́го.", ru: "Они маленькие и низкие." }
+        ]
+      },
+      {
+        level: "Уровень 3: Мини-диалоги и сравнение",
+        items: [
+          { av: "Дун Айза́ йи́го, дун гьитӀи́най йи́го. Гьев Расу́л ву́го, гьев кӀуди́яв ву́го.", ru: "Я Айза, я маленькая. Он Расул, он большой." },
+          { av: "Муса́ во́рхатав ву́го, а́мма АхӀма́д къо́къав ву́го.", ru: "Муса высокий, но Ахмад низкий." },
+          { av: "Ниж гьитӀи́нал ру́го, гьел кӀуди́ял ру́го.", ru: "Мы маленькие, они большие." }
+        ]
+      }
+    ]
+  };
+
+  let score = 0;
+  let streak = 0;
+
+  function updateScore(ok) {
+    if (ok) {
+      score += 10;
+      streak += 1;
+    } else {
+      streak = 0;
+    }
+    document.getElementById("score-val").textContent = score;
+    document.getElementById("streak-val").textContent = streak;
+  }
+
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // Flashcards
+  let filteredCards = [...DARS1_DATA.cards];
+  let cardIdx = 0;
+  let cardFlipped = false;
+
+  const cats = ["Все", ...new Set(DARS1_DATA.cards.map(c => c.cat))];
+  const filtersEl = document.getElementById("card-filters");
+
+  cats.forEach(cat => {
+    const chip = document.createElement("button");
+    chip.className = "filter-chip" + (cat === "Все" ? " active" : "");
+    chip.textContent = cat;
+    chip.onclick = () => {
+      document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      filteredCards = cat === "Все" ? [...DARS1_DATA.cards] : DARS1_DATA.cards.filter(c => c.cat === cat);
+      cardIdx = 0;
+      cardFlipped = false;
+      renderCard();
+    };
+    filtersEl.appendChild(chip);
+  });
+
+  function renderCard() {
+    const item = filteredCards[cardIdx];
+    document.getElementById("fc-cat").textContent = item.cat;
+    document.getElementById("fc-front").textContent = item.av;
+    const backEl = document.getElementById("fc-back");
+    backEl.innerHTML = `<strong style="font-size:1.25rem; color:var(--primary);">${item.ru}</strong><br><span style="font-size:0.88rem;">${item.note}</span>`;
+    backEl.style.display = cardFlipped ? "block" : "none";
+    document.getElementById("fc-hint").textContent = cardFlipped ? "Нажмите, чтобы скрыть перевод" : "Нажмите, чтобы увидеть перевод";
+    document.getElementById("fc-counter").textContent = `${cardIdx + 1} / ${filteredCards.length}`;
+  }
+
+  document.getElementById("flashcard").onclick = () => {
+    cardFlipped = !cardFlipped;
+    renderCard();
+  };
+  document.getElementById("fc-prev").onclick = () => {
+    cardIdx = (cardIdx - 1 + filteredCards.length) % filteredCards.length;
+    cardFlipped = false;
+    renderCard();
+  };
+  document.getElementById("fc-next").onclick = () => {
+    cardIdx = (cardIdx + 1) % filteredCards.length;
+    cardFlipped = false;
+    renderCard();
+  };
+  renderCard();
+
+  // Quiz Engine
+  function setupQuiz(list, qId, subId, optId, fbId, nextId) {
+    let idx = 0;
+    function render() {
+      const item = list[idx];
+      document.getElementById(qId).textContent = item.q;
+      document.getElementById(subId).textContent = item.sub;
+      const optContainer = document.getElementById(optId);
+      const fbEl = document.getElementById(fbId);
+      const nextBtn = document.getElementById(nextId);
+
+      optContainer.innerHTML = "";
+      fbEl.className = "feedback";
+      fbEl.textContent = "";
+      nextBtn.style.display = "none";
+
+      item.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.onclick = () => {
+          const allBtns = optContainer.querySelectorAll(".option-btn");
+          allBtns.forEach(b => b.disabled = true);
+          if (opt === item.answer) {
+            btn.classList.add("correct");
+            fbEl.className = "feedback show ok";
+            fbEl.textContent = "БитӀун буго! (Верно!) " + item.note;
+            updateScore(true);
+          } else {
+            btn.classList.add("wrong");
+            allBtns.forEach(b => {
+              if (b.textContent === item.answer) b.classList.add("correct");
+            });
+            fbEl.className = "feedback show err";
+            fbEl.textContent = "ГъалатӀ! Правильный ответ: «" + item.answer + "». " + item.note;
+            updateScore(false);
+          }
+          nextBtn.style.display = "inline-block";
+        };
+        optContainer.appendChild(btn);
+      });
+    }
+    document.getElementById(nextId).onclick = () => {
+      idx = (idx + 1) % list.length;
+      render();
+    };
+    render();
+  }
+
+  setupQuiz(DARS1_DATA.pronounQuiz, "pr-q", "pr-sub", "pr-options", "pr-feedback", "pr-next");
+  setupQuiz(DARS1_DATA.adjQuiz, "adj-q", "adj-sub", "adj-options", "adj-feedback", "adj-next");
+  setupQuiz(DARS1_DATA.mistakeQuiz, "err-q", "err-sub", "err-options", "err-feedback", "err-next");
+
+  // Reading Practice
+  const readingContainer = document.getElementById("reading-list");
+  DARS1_DATA.reading.forEach(group => {
+    const grpDiv = document.createElement("div");
+    grpDiv.className = "reading-group";
+    grpDiv.innerHTML = `<h3>${group.level}</h3>`;
+    group.items.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "reading-item";
+      const textWrap = document.createElement("div");
+      textWrap.innerHTML = `<div class="reading-av">${item.av}</div><div class="reading-ru" style="display:none;">${item.ru}</div>`;
+      const btn = document.createElement("button");
+      btn.className = "toggle-ru-btn";
+      btn.textContent = "Показать перевод";
+      btn.onclick = () => {
+        const ruEl = textWrap.querySelector(".reading-ru");
+        const isHidden = ruEl.style.display === "none";
+        ruEl.style.display = isHidden ? "block" : "none";
+        btn.textContent = isHidden ? "Скрыть перевод" : "Показать перевод";
+      };
+      row.appendChild(textWrap);
+      row.appendChild(btn);
+      grpDiv.appendChild(row);
+    });
+    readingContainer.appendChild(grpDiv);
+  });
+</script>
+</body>
+</html>
